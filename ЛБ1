@@ -1,0 +1,131 @@
+#include <iostream>
+#include <windows.h>
+using namespace std;
+
+class Placement
+{
+private:
+    int n;
+    int m;
+    long long Factorial(int k) const;
+public:
+    Placement(int p1, int p2);
+    Placement();
+    Placement(int p1);
+    Placement(const Placement& p);
+    int getN() const;
+    int getM() const;
+    void setN(int p);
+    void setM(int p);
+    void Input();
+    void Print() const;
+    long long Count() const;
+    bool Equal(const Placement& p) const;
+};
+
+long long Placement::Factorial(int k) const
+{
+    if (k <= 1) return 1;
+    long long res = 1;
+    for (int i = 2; i <= k; i++)
+        res *= i;
+    return res;
+}
+
+Placement::Placement(int p1, int p2)
+{
+    if (p1 < 0 || p2 < 0 || p2 > p1)
+        abort();
+    n = p1;
+    m = p2;
+}
+
+Placement::Placement()
+{
+    n = 0;
+    m = 0;
+}
+
+Placement::Placement(int p1)
+{
+    if (p1 < 0)
+        abort();
+    n = p1;
+    m = 0;
+}
+
+Placement::Placement(const Placement& p)
+{
+    n = p.n;
+    m = p.m;
+}
+
+int Placement::getN() const { return n; }
+int Placement::getM() const { return m; }
+
+void Placement::setN(int p)
+{
+    if (p < 0 || m > p) abort();
+    n = p;
+}
+
+void Placement::setM(int p)
+{
+    if (p < 0 || p > n) abort();
+    m = p;
+}
+
+void Placement::Input()
+{
+    cout << "Введiть n: ";
+    cin >> n;
+    cout << "Введiть m: ";
+    cin >> m;
+    if (n < 0 || m < 0 || m > n) abort();
+}
+
+void Placement::Print() const
+{
+    cout << "A(" << n << ", " << m << ")" << endl;
+}
+
+long long Placement::Count() const
+{
+    return Factorial(n) / Factorial(n - m);
+}
+
+bool Placement::Equal(const Placement& p) const
+{
+    return (n == p.n) && (m == p.m);
+}
+
+int main()
+{
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+
+    Placement p1(5, 2);
+    Placement p2(6, 3);
+    Placement p3;
+    Placement p4(7);
+    Placement p5(p1);
+
+    cout << "p1 = "; p1.Print();
+    cout << "p2 = "; p2.Print();
+    cout << "p3 (default) = "; p3.Print();
+    cout << "p4 (convert from 7) = "; p4.Print();
+    cout << "p5 (copy of p1) = "; p5.Print();
+
+    cout << "A(5,2) = " << p1.Count() << endl;
+    cout << "A(6,3) = " << p2.Count() << endl;
+
+    cout << "p1 == p5: " << (p1.Equal(p5) ? "true" : "false") << endl;
+    cout << "p1 == p2: " << (p1.Equal(p2) ? "true" : "false") << endl;
+
+    cout << "Введiть розмiщення p3:" << endl;
+    p3.Input();
+    cout << "p3 = "; p3.Print();
+    cout << "A(n,m) = " << p3.Count() << endl;
+
+    return 0;
+}
